@@ -1,0 +1,15 @@
+{
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true,
+  "editor.wordWrap": "on",
+  "html.format.wrapLineLength": 0,
+  "liveServer.settings.donotShowInfoMsg": true,
+  "liveServer.settings.port": 5500,
+  "explorer.confirmDelete": true,
+  "files.exclude": {
+    "**/images-unused": true,
+    "**/preview-*.png": true
+  }
+}

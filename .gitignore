@@ -1,0 +1,10 @@
+# Служебные файлы — не нужны в репозитории
+serve-protected.py
+shoot.js
+prep_photos.py
+images-unused/
+preview-*.png
+
+# Системное
+.DS_Store
+Thumbs.db
