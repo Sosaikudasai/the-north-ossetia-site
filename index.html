@@ -22,7 +22,12 @@
       <a href="#visit">Где купить</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="btn btn--khaki btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Заказать</a>
+    <button class="btn btn--dark btn--sm cart-toggle" type="button" id="cartToggle" aria-label="Открыть корзину">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
+      <span class="cart-toggle__text">Корзина</span>
+      <span class="cart-count" id="cartCount" hidden>0</span>
+    </button>
+    <a class="btn btn--khaki btn--sm header__order" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Заказать</a>
   </div>
 </header>
 
@@ -53,14 +58,14 @@
     <div class="section__head">
       <div>
         <h2>Каталог</h2>
-        <p>Размеры S–XL уточняйте в Telegram — подскажем по посадке и наличию.</p>
+        <p>Добавляйте вещи в корзину, выбирайте размер — заказ соберётся сам и уйдёт в Telegram.</p>
       </div>
       <a class="btn btn--dark btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Уточнить наличие</a>
     </div>
 
     <div class="grid">
 
-      <article class="card">
+      <article class="card" data-product data-id="anorak-pink" data-name="Анорак «Барашек», розовый" data-price="5000" data-img="images/anorak-pink.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
           <span class="card__tag">Хит</span>
           <img src="images/anorak-pink.jpg" alt="Анорак розовый из ткани барашек" />
@@ -70,12 +75,12 @@
           <p>Плотный флис, высокий ворот, круглый шеврон на груди. Розовый.</p>
           <div class="card__foot">
             <span class="price">5 000 <small>₽</small></span>
-            <a class="btn btn--khaki btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Заказать</a>
+            <button class="btn btn--khaki btn--sm" type="button" data-add="anorak-pink">В корзину</button>
           </div>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-product data-id="anorak-white" data-name="Анорак «Барашек», белый" data-price="5000" data-img="images/anorak-white.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
           <img src="images/anorak-white.jpg" alt="Анорак белый из ткани барашек" />
         </div>
@@ -84,12 +89,12 @@
           <p>Тот же крой в светлом исполнении — универсальный вариант на каждый день.</p>
           <div class="card__foot">
             <span class="price">5 000 <small>₽</small></span>
-            <a class="btn btn--khaki btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Заказать</a>
+            <button class="btn btn--khaki btn--sm" type="button" data-add="anorak-white">В корзину</button>
           </div>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-product data-id="jacket-navy" data-name="Куртка, тёмно-синяя" data-price="7000" data-img="images/jacket-navy.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
           <img src="images/jacket-navy.jpg" alt="Куртка тёмно-синяя The North Ossetia" />
         </div>
@@ -98,12 +103,12 @@
           <p>Утеплённая куртка на молнии, ветрозащита. Тёмно-синяя.</p>
           <div class="card__foot">
             <span class="price">7 000 <small>₽</small></span>
-            <a class="btn btn--khaki btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Заказать</a>
+            <button class="btn btn--khaki btn--sm" type="button" data-add="jacket-navy">В корзину</button>
           </div>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-product data-id="suit" data-name="Костюм: кофта + шорты" data-price="3800" data-img="images/suit.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
           <img src="images/suit.jpg" alt="Костюм: кофта и шорты, три цвета" />
         </div>
@@ -112,12 +117,12 @@
           <p>Домашний комплект из мягкого полотна. Мята, изумруд и голубой.</p>
           <div class="card__foot">
             <span class="price">3 800 <small>₽</small></span>
-            <a class="btn btn--khaki btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Заказать</a>
+            <button class="btn btn--khaki btn--sm" type="button" data-add="suit">В корзину</button>
           </div>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-product data-id="tshirt" data-name="Футболка с принтом гор" data-price="2500" data-img="images/tshirt.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
           <img src="images/tshirt.jpg" alt="Футболка с принтом гор" />
         </div>
@@ -126,12 +131,12 @@
           <p>Хлопок 100 %, принт с горами. Размеры S–XL.</p>
           <div class="card__foot">
             <span class="price">2 500 <small>₽</small></span>
-            <a class="btn btn--khaki btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Заказать</a>
+            <button class="btn btn--khaki btn--sm" type="button" data-add="tshirt">В корзину</button>
           </div>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-product data-id="hats" data-name="Шапка вязаная" data-price="800" data-img="images/hats.jpg" data-sizes="OS">
         <div class="card__media">
           <img src="images/hats.jpg" alt="Шапки The North Ossetia" />
         </div>
@@ -140,12 +145,12 @@
           <p>Тёплая вязаная шапка с отворотом. Малиновая и графитовая.</p>
           <div class="card__foot">
             <span class="price">800 <small>₽</small></span>
-            <a class="btn btn--khaki btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Заказать</a>
+            <button class="btn btn--khaki btn--sm" type="button" data-add="hats">В корзину</button>
           </div>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-product data-id="panama" data-name="Панамка с шевроном" data-price="800" data-img="images/panama.jpg" data-sizes="OS">
         <div class="card__media">
           <img src="images/panama.jpg" alt="Панамки The North Ossetia" />
         </div>
@@ -154,7 +159,7 @@
           <p>Лёгкая панамка с вышитым шевроном. Чёрная и песочная.</p>
           <div class="card__foot">
             <span class="price">800 <small>₽</small></span>
-            <a class="btn btn--khaki btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Заказать</a>
+            <button class="btn btn--khaki btn--sm" type="button" data-add="panama">В корзину</button>
           </div>
         </div>
       </article>
@@ -173,18 +178,18 @@
     <div class="section__head">
       <div>
         <h2>Как заказать</h2>
-        <p>Три шага — без регистрации, корзины и лишних форм.</p>
+        <p>Три шага — без регистрации и лишних форм.</p>
       </div>
       <a class="btn btn--dark btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Открыть Telegram</a>
     </div>
     <ol class="steps__list">
       <li>
-        <b>Выбираете вещь</b>
-        <span>Смотрите каталог: фото, описание, цена. Сомневаетесь в размере — спросите, поможем подобрать.</span>
+        <b>Собираете корзину</b>
+        <span>Жмёте «В корзину» на карточке, выбираете размер и количество. Сомневаетесь в размере — спросите, поможем подобрать.</span>
       </li>
       <li>
-        <b>Пишете в Telegram</b>
-        <span>Кнопка «Заказать» открывает чат с нами. Скажите название модели, размер и цвет — подтвердим наличие.</span>
+        <b>Отправляете заказ</b>
+        <span>Кнопка «Заказать в Telegram» копирует готовый список и открывает чат с нами. Вставьте сообщение — подтвердим наличие.</span>
       </li>
       <li>
         <b>Получаете заказ</b>
@@ -354,6 +359,25 @@
   </div>
 </footer>
 
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart" id="cart" aria-hidden="true" aria-label="Корзина">
+  <div class="cart__head">
+    <h2>Корзина</h2>
+    <button class="cart__close" type="button" id="cartClose" aria-label="Закрыть корзину">×</button>
+  </div>
+  <div class="cart__items" id="cartItems"></div>
+  <div class="cart__foot">
+    <div class="cart__total"><span>Итого</span><b id="cartTotal">0 ₽</b></div>
+    <p class="cart__hint" id="cartHint"></p>
+    <button class="btn btn--khaki" type="button" id="cartOrder">Заказать в Telegram</button>
+    <textarea class="cart__copy" id="cartCopy" rows="6" readonly hidden></textarea>
+    <button class="cart__clear" type="button" id="cartClear" hidden>Очистить корзину</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
 <div class="cookie" id="cookieNotice" hidden>
   <p>Мы используем файлы cookie, чтобы сайт работал корректно и чтобы понимать, какие страницы полезны.
      Подробнее — в <a href="cookies.html">Политике использования cookie</a>.</p>
@@ -375,6 +399,8 @@
   });
 })();
 </script>
+
+<script src="cart.js"></script>
 
 </body>
 </html>
