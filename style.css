@@ -184,6 +184,20 @@ textarea { font: inherit; }
   font-weight: 600;
 }
 .mobile-nav__cta { margin-top: 12px; min-height: 46px; }
+.mobile-nav__socials { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.mobile-nav__socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--graphite-deep);
+}
 
 @media (min-width: 1024px) {
   .nav { display: flex; }
@@ -691,6 +705,19 @@ textarea { font: inherit; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .footer a:hover { color: var(--white); }
 .footer__about { margin: 0 0 12px; }
+.footer .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.footer .social-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
 .footer__requisites {
   margin-top: 30px;
   padding: 18px 22px;
@@ -1196,6 +1223,7 @@ textarea { font: inherit; }
 
   .footer { padding-top: 40px; }
   .footer ul a { display: inline-flex; align-items: center; min-height: 40px; }
+  .footer .social-link { min-height: 44px; padding: 10px 16px; }
   .footer__requisites { padding: 16px; }
   .footer__bottom { flex-direction: column; gap: 8px; }
 
@@ -1302,6 +1330,7 @@ textarea { font: inherit; }
   .quick__thumb:hover { border-color: var(--khaki-soft); }
   .faq__list summary:hover { background: #fbfcfa; }
   .footer a:hover { color: var(--white); }
+  .footer .social-link:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.45); }
   .cart__close:hover { color: var(--graphite-deep); background: var(--paper); }
   .qty button:hover { color: var(--khaki); }
   .cart-line__remove:hover { color: #9f3f2a; }
