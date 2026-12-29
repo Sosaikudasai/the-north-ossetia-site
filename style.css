@@ -717,8 +717,8 @@ textarea { font: inherit; }
   color: var(--white);
 }
 .social-icon svg { display: block; width: 11px; height: 11px; }
-.social-icon--max { background: #1b7bff; }
-.social-icon--max svg { width: 12px; height: 12px; }
+.social-icon--max { background: linear-gradient(135deg, #00b7ff 0%, #6b4dff 100%); }
+.social-icon--max svg { width: 13px; height: 13px; }
 .social-icon--ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
 .visit .icon-link {
   display: inline-flex;
