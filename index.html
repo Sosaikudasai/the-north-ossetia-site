@@ -87,8 +87,9 @@
 
     <div class="grid">
 
-      <article class="card" data-product data-id="anorak-pink" data-name="Анорак «Барашек», розовый" data-price="5000" data-img="images/anorak-pink.jpg" data-sizes="S,M,L,XL">
+      <article class="card" data-product data-id="anorak-pink" data-name="Анорак «Барашек», розовый" data-price="5000" data-img="images/anorak-pink.jpg" data-images="images/anorak-pink.jpg,images/anorak-pink-sitting.jpg,images/anorak-pink-back.jpg,images/anorak-pink-collar.jpg,images/anorak-pink-patch.jpg,images/anorak-pink-zip.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
+          <button class="card__open" type="button" data-quick="anorak-pink" aria-label="Открыть карточку: Анорак «Барашек», розовый" aria-haspopup="dialog"></button>
           <span class="card__tag">Хит</span>
           <img src="images/anorak-pink.jpg" alt="Анорак розовый из ткани барашек" width="1200" height="1500" loading="lazy" decoding="async" />
         </div>
@@ -102,36 +103,25 @@
         </div>
       </article>
 
-      <article class="card" data-product data-id="anorak-white" data-name="Анорак «Барашек», белый" data-price="5000" data-img="images/anorak-white.jpg" data-sizes="S,M,L,XL">
-        <div class="card__media">
-          <img src="images/anorak-white.jpg" alt="Анорак белый из ткани барашек" width="1200" height="1500" loading="lazy" decoding="async" />
-        </div>
-        <div class="card__body">
-          <h3>Анорак «Барашек»</h3>
-          <p>Тот же крой в светлом исполнении — универсальный вариант на каждый день.</p>
-          <div class="card__foot">
-            <span class="price">5 000 <small>₽</small></span>
-            <button class="btn btn--khaki btn--sm" type="button" data-add="anorak-white">В корзину</button>
-          </div>
-        </div>
-      </article>
 
-      <article class="card" data-product data-id="jacket-navy" data-name="Куртка, тёмно-синяя" data-price="7000" data-img="images/jacket-navy.jpg" data-sizes="S,M,L,XL">
+      <article class="card" data-product data-id="jacket" data-name="Куртка «Барашек»" data-price="7000" data-img="images/jacket-white-front.jpg" data-sizes="S,M,L,XL" data-colors='[{"id": "white", "name": "Белая", "hex": "#f2f0e8", "price": 7000, "images": ["images/jacket-white-front.jpg", "images/jacket-white-side.jpg", "images/jacket-white-cuff.jpg", "images/jacket-white-back.jpg", "images/jacket-white-duo.jpg"]}, {"id": "navy", "name": "Тёмно-синяя", "hex": "#263650", "price": 7000, "images": ["images/jacket-navy.jpg", "images/jacket-navy-sitting.jpg", "images/jacket-navy-patch.jpg", "images/jacket-navy-pocket.jpg", "images/jacket-navy-duo.jpg"]}]'>
         <div class="card__media">
-          <img src="images/jacket-navy.jpg" alt="Куртка тёмно-синяя The North Ossetia" width="1200" height="1500" loading="lazy" decoding="async" />
+          <button class="card__open" type="button" data-quick="jacket" aria-label="Открыть карточку: Куртка «Барашек»" aria-haspopup="dialog"></button>
+          <img src="images/jacket-white-front.jpg" alt="Куртка «Барашек» белая The North Ossetia" width="1000" height="1500" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
-          <h3>Куртка</h3>
-          <p>Утеплённая куртка на молнии, ветрозащита. Тёмно-синяя.</p>
+          <h3>Куртка «Барашек»</h3>
+          <p>Утеплённая куртка на молнии, ветрозащита. Белая и тёмно-синяя.</p>
           <div class="card__foot">
             <span class="price">7 000 <small>₽</small></span>
-            <button class="btn btn--khaki btn--sm" type="button" data-add="jacket-navy">В корзину</button>
+            <button class="btn btn--khaki btn--sm" type="button" data-add="jacket">В корзину</button>
           </div>
         </div>
       </article>
 
       <article class="card" data-product data-id="suit" data-name="Костюм: кофта + шорты" data-price="3800" data-img="images/suit.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
+          <button class="card__open" type="button" data-quick="suit" aria-label="Открыть карточку: Костюм: кофта + шорты" aria-haspopup="dialog"></button>
           <img src="images/suit.jpg" alt="Костюм: кофта и шорты, три цвета" width="1600" height="1068" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
@@ -146,6 +136,7 @@
 
       <article class="card" data-product data-id="tshirt" data-name="Футболка с принтом гор" data-price="2500" data-img="images/tshirt.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
+          <button class="card__open" type="button" data-quick="tshirt" aria-label="Открыть карточку: Футболка с принтом гор" aria-haspopup="dialog"></button>
           <img src="images/tshirt.jpg" alt="Футболка с принтом гор" width="1200" height="1500" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
@@ -160,6 +151,7 @@
 
       <article class="card" data-product data-id="hats" data-name="Шапка вязаная" data-price="800" data-img="images/hats.jpg" data-sizes="OS">
         <div class="card__media">
+          <button class="card__open" type="button" data-quick="hats" aria-label="Открыть карточку: Шапка вязаная" aria-haspopup="dialog"></button>
           <img src="images/hats.jpg" alt="Шапки The North Ossetia" width="1200" height="1500" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
@@ -172,8 +164,9 @@
         </div>
       </article>
 
-      <article class="card" data-product data-id="panama" data-name="Панамка с шевроном" data-price="800" data-img="images/panama.jpg" data-sizes="OS">
+      <article class="card" data-product data-id="panama" data-name="Панамка с шевроном" data-price="800" data-img="images/panama.jpg" data-sizes="OS" data-colors='[{"id": "black", "name": "Чёрная", "hex": "#2f3134", "price": 800, "images": ["images/panama-black-1.jpg", "images/panama-black-2.jpg", "images/panama.jpg"]}, {"id": "sand", "name": "Песочная", "hex": "#d8c3a5", "price": 800, "images": ["images/panama-beige-1.jpg", "images/panama.jpg"]}]'>
         <div class="card__media">
+          <button class="card__open" type="button" data-quick="panama" aria-label="Открыть карточку: Панамка с шевроном" aria-haspopup="dialog"></button>
           <img src="images/panama.jpg" alt="Панамки The North Ossetia" width="1282" height="1920" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
@@ -398,6 +391,42 @@
   </div>
 </aside>
 
+<div class="quick-overlay" id="quickOverlay"></div>
+
+<section class="quick" id="quickView" role="dialog" aria-modal="true" aria-labelledby="quickTitle" aria-hidden="true" inert>
+  <button class="quick__close" type="button" id="quickClose" aria-label="Закрыть карточку товара">×</button>
+  <div class="quick__scroll">
+    <div class="quick__media">
+      <img id="quickImg" src="" alt="" width="1000" height="1500" decoding="async" />
+      <div class="quick__thumbs" id="quickThumbs" hidden></div>
+    </div>
+    <div class="quick__body">
+      <span class="quick__tag" id="quickTag" hidden></span>
+      <h2 class="quick__title" id="quickTitle"></h2>
+      <p class="quick__desc" id="quickDesc"></p>
+      <div class="quick__price" id="quickPrice"></div>
+      <fieldset class="quick__colors" id="quickColorsWrap" hidden>
+        <legend class="quick__label">Цвет: <span id="quickColorName"></span></legend>
+        <div class="quick__color-list" id="quickColors"></div>
+      </fieldset>
+      <fieldset class="quick__sizes">
+        <legend class="quick__label">Размер</legend>
+        <div class="quick__size-list" id="quickSizes"></div>
+      </fieldset>
+      <div class="quick__qty-row">
+        <span class="quick__label">Количество</span>
+        <span class="qty">
+          <button type="button" id="quickDec" aria-label="Уменьшить количество">−</button>
+          <span id="quickQty" aria-live="polite">1</span>
+          <button type="button" id="quickInc" aria-label="Увеличить количество">+</button>
+        </span>
+      </div>
+      <button class="btn btn--khaki quick__add" type="button" id="quickAdd">В корзину</button>
+      <p class="quick__note">Доставка по России · Оплата картой или СБП · Возврат 7 дней</p>
+    </div>
+  </div>
+</section>
+
 <div class="toast" id="toast" role="status"></div>
 
 <div class="cookie" id="cookieNotice" hidden>
@@ -424,6 +453,7 @@
 
 <script src="nav.js"></script>
 <script src="cart.js"></script>
+<script src="quick.js"></script>
 
 </body>
 </html>

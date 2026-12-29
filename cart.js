@@ -9,14 +9,65 @@
 
   /* ---------- каталог из разметки ---------- */
 
+  function parseColors(raw) {
+    if (!raw) return [];
+    var arr;
+    try { arr = JSON.parse(raw); } catch (e) { return []; }
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(function (c) { return c && c.id; }).map(function (c) {
+      return {
+        id: String(c.id),
+        name: c.name || '',
+        hex: /^#[0-9a-f]{3,8}$/i.test(c.hex || '') ? c.hex : '#cfcfcf',
+        price: parseInt(c.price, 10) || 0,
+        images: Array.isArray(c.images) ? c.images.filter(Boolean) : []
+      };
+    });
+  }
+
   var catalog = {};
   Array.prototype.forEach.call(document.querySelectorAll('[data-product]'), function (card) {
+    var descEl = card.querySelector('.card__body p');
+    var tagEl = card.querySelector('.card__tag');
+    var img = card.getAttribute('data-img') || '';
+    var images = (card.getAttribute('data-images') || img).split(',').map(function (s) {
+      return s.trim();
+    }).filter(Boolean);
+    var colors = parseColors(card.getAttribute('data-colors'));
+    if (!images.length && colors.length) images = colors[0].images.slice();
     catalog[card.getAttribute('data-id')] = {
       name: card.getAttribute('data-name') || '',
+      desc: descEl ? descEl.textContent.trim() : '',
+      tag: tagEl ? tagEl.textContent.trim() : '',
       price: parseInt(card.getAttribute('data-price'), 10) || 0,
-      img: card.getAttribute('data-img') || '',
-      sizes: (card.getAttribute('data-sizes') || '').split(',').filter(Boolean)
+      img: images[0] || img,
+      images: images,
+      sizes: (card.getAttribute('data-sizes') || '').split(',').filter(Boolean),
+      colors: colors
     };
+  });
+
+  // цветные точки на карточках товаров, у которых есть выбор цвета
+  function pluralColors(n) {
+    var mod10 = n % 10, mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return n + ' цвет';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + ' цвета';
+    return n + ' цветов';
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-product]'), function (card) {
+    var id = card.getAttribute('data-id');
+    var p = catalog[id];
+    if (!p || p.colors.length < 2) return;
+    var foot = card.querySelector('.card__foot');
+    if (!foot) return;
+    var box = document.createElement('div');
+    box.className = 'card__swatches';
+    box.setAttribute('aria-label', 'Доступные цвета: ' + p.colors.map(function (c) { return c.name.toLowerCase(); }).join(', '));
+    box.innerHTML = p.colors.map(function (c) {
+      return '<span class="swatch" style="background:' + esc(c.hex) + '"></span>';
+    }).join('') + '<span class="card__swatches-text">' + pluralColors(p.colors.length) + '</span>';
+    foot.parentNode.insertBefore(box, foot);
   });
 
   /* ---------- состояние ---------- */
@@ -29,8 +80,16 @@
     var qty = parseInt(it.qty, 10);
     var size = p.sizes.length === 1 ? p.sizes[0] : String(it.size || '');
     if (p.sizes.length > 1 && p.sizes.indexOf(size) === -1) size = '';
-    return { id: it.id, size: size, qty: qty > 0 ? qty : 1 };
+    var color = '';
+    if (p.colors.length) {
+      var c = findColor(p, it.color);
+      color = c ? c.id : p.colors[0].id;
+    }
+    return { id: it.id, size: size, qty: qty > 0 ? qty : 1, color: color };
   });
+
+  // чистим localStorage от старых/несуществующих позиций
+  try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {}
 
   var drawer = document.getElementById('cart');
   var overlay = document.getElementById('cartOverlay');
@@ -59,6 +118,23 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  function findColor(p, colorId) {
+    if (!p || !p.colors || !p.colors.length) return null;
+    var found = null;
+    p.colors.forEach(function (c) { if (c.id === colorId) found = c; });
+    return found || p.colors[0];
+  }
+
+  function priceOf(p, it) {
+    var c = findColor(p, it.color);
+    return c && c.price ? c.price : p.price;
+  }
+
+  function itemName(p, it) {
+    var c = findColor(p, it.color);
+    return c && c.name ? p.name + ', ' + c.name.toLowerCase() : p.name;
+  }
+
   function sizeLabel(it) {
     var p = catalog[it.id];
     if (p.sizes.length === 1) return 'один размер';
@@ -66,7 +142,7 @@
   }
 
   function total() {
-    return items.reduce(function (sum, it) { return sum + catalog[it.id].price * it.qty; }, 0);
+    return items.reduce(function (sum, it) { return sum + priceOf(catalog[it.id], it) * it.qty; }, 0);
   }
 
   function count() {
@@ -75,17 +151,32 @@
 
   /* ---------- действия ---------- */
 
-  function add(id) {
+  function addItem(id, size, qty, color) {
     var p = catalog[id];
-    if (!p) return;
-    var size = p.sizes.length === 1 ? p.sizes[0] : '';
+    if (!p) return false;
+    qty = parseInt(qty, 10);
+    if (!(qty > 0)) qty = 1;
+    if (p.sizes.length === 1) size = p.sizes[0];
+    else if (p.sizes.indexOf(size) === -1) size = '';
+    var colorId = '';
+    if (p.colors.length) {
+      var c = findColor(p, color);
+      colorId = c ? c.id : p.colors[0].id;
+    }
     var found = null;
-    items.forEach(function (it) { if (it.id === id && it.size === size) found = it; });
-    if (found) found.qty += 1;
-    else items.push({ id: id, size: size, qty: 1 });
+    items.forEach(function (it) {
+      if (it.id === id && it.size === size && it.color === colorId) found = it;
+    });
+    if (found) found.qty += qty;
+    else items.push({ id: id, size: size, qty: qty, color: colorId });
     save();
     render();
     open();
+    return true;
+  }
+
+  function add(id) {
+    addItem(id, '', 1);
   }
 
   function changeQty(index, delta) {
@@ -149,6 +240,7 @@
     } else {
       list.innerHTML = items.map(function (it, i) {
         var p = catalog[it.id];
+        var nm = itemName(p, it);
         var options = '';
         if (p.sizes.length === 1) {
           options = '<option value="' + esc(p.sizes[0]) + '" selected>Один размер</option>';
@@ -162,17 +254,17 @@
           '<div class="cart-line">' +
           '<img src="' + esc(p.img) + '" alt="" width="1200" height="1500" loading="lazy" decoding="async" />' +
           '<div class="cart-line__body">' +
-          '<p class="cart-line__name">' + esc(p.name) + '</p>' +
+          '<p class="cart-line__name">' + esc(nm) + '</p>' +
           '<div class="cart-line__meta">' +
-          '<select data-size="' + i + '" aria-label="Размер: ' + esc(p.name) + '">' + options + '</select>' +
+          '<select data-size="' + i + '" aria-label="Размер: ' + esc(nm) + '">' + options + '</select>' +
           '<span class="qty">' +
-          '<button type="button" data-dec="' + i + '" aria-label="Уменьшить количество: ' + esc(p.name) + '">−</button>' +
+          '<button type="button" data-dec="' + i + '" aria-label="Уменьшить количество: ' + esc(nm) + '">−</button>' +
           '<span>' + it.qty + '</span>' +
-          '<button type="button" data-inc="' + i + '" aria-label="Увеличить количество: ' + esc(p.name) + '">+</button>' +
+          '<button type="button" data-inc="' + i + '" aria-label="Увеличить количество: ' + esc(nm) + '">+</button>' +
           '</span>' +
-          '<span class="cart-line__sum">' + money(p.price * it.qty) + '</span>' +
+          '<span class="cart-line__sum">' + money(priceOf(p, it) * it.qty) + '</span>' +
           '</div>' +
-          '<button type="button" class="cart-line__remove" data-remove="' + i + '" aria-label="Убрать из корзины: ' + esc(p.name) + '">Убрать</button>' +
+          '<button type="button" class="cart-line__remove" data-remove="' + i + '" aria-label="Убрать из корзины: ' + esc(nm) + '">Убрать</button>' +
           '</div>' +
           '</div>';
       }).join('');
@@ -264,7 +356,7 @@
   function orderText() {
     var lines = items.map(function (it, i) {
       var p = catalog[it.id];
-      return (i + 1) + '. ' + p.name + ' — ' + sizeLabel(it) + ' × ' + it.qty + ' — ' + money(p.price * it.qty);
+      return (i + 1) + '. ' + itemName(p, it) + ' — ' + sizeLabel(it) + ' × ' + it.qty + ' — ' + money(priceOf(p, it) * it.qty);
     });
     return 'Здравствуйте! Заказ с сайта The North Ossetia:\n' +
       lines.join('\n') +
@@ -371,6 +463,13 @@
       first.focus();
     }
   });
+
+  window.NOSCart = {
+    add: addItem,
+    isOpen: isOpen,
+    close: close,
+    catalog: catalog
+  };
 
   render();
 })();

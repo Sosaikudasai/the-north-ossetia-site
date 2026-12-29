@@ -42,6 +42,10 @@
     if (!menu.hidden) setOpen(false);
   });
 
+  document.addEventListener('nos:quick-open', function () {
+    if (!menu.hidden) setOpen(false);
+  });
+
   window.addEventListener('resize', function () {
     if (window.innerWidth >= 1024 && !menu.hidden) setOpen(false);
   });
