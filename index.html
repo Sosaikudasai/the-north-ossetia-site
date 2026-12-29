@@ -2,37 +2,59 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#3e444a" />
 <title>The North Ossetia — одежда и сувениры из Северной Осетии</title>
 <meta name="description" content="Анораки, куртки, футболки и шапки от бренда The North Ossetia. Северная Осетия, Цейское ущелье. Заказ в Telegram." />
 <link rel="icon" href="logo.svg" type="image/svg+xml" />
+<link rel="preload" as="image" href="images/nature-hero.jpg" fetchpriority="high" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+<a class="skip-link" href="#catalog">Перейти к каталогу</a>
+
 <header class="header">
   <div class="wrap header__row">
     <a class="brand" href="#top">
-      <img src="logo.svg" alt="" />
+      <img src="logo.svg" alt="" width="64" height="64" />
       <span>The North Ossetia<small>Душа Кавказа</small></span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="Основная навигация">
       <a href="#catalog">Каталог</a>
       <a href="#about">О бренде</a>
       <a href="#visit">Где купить</a>
+      <a href="#faq">Частые вопросы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <button class="btn btn--dark btn--sm cart-toggle" type="button" id="cartToggle" aria-label="Открыть корзину">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
-      <span class="cart-toggle__text">Корзина</span>
-      <span class="cart-count" id="cartCount" hidden>0</span>
-    </button>
-    <a class="btn btn--khaki btn--sm header__order" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Заказать</a>
+    <div class="header__actions">
+      <button class="btn btn--dark btn--sm cart-toggle" type="button" id="cartToggle" aria-label="Открыть корзину" aria-controls="cart" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
+        <span class="cart-toggle__text">Корзина</span>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+      <a class="btn btn--khaki btn--sm header__order" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Заказать</a>
+      <button class="nav-toggle" type="button" id="navToggle" aria-controls="mobileNav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+    </div>
   </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация" hidden>
+    <div class="wrap mobile-nav__inner">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О бренде</a>
+      <a href="#visit">Где купить</a>
+      <a href="#faq">Частые вопросы</a>
+      <a href="#contacts">Контакты</a>
+      <a class="btn btn--khaki mobile-nav__cta" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </nav>
 </header>
 
 <section class="hero" id="top">
-  <img class="hero__img" src="images/nature-hero.jpg" alt="Цейское ущелье с высоты — горы Северной Осетии" />
+  <img class="hero__img" src="images/nature-hero.jpg" alt="Цейское ущелье с высоты — горы Северной Осетии" width="2400" height="1350" fetchpriority="high" decoding="async" />
   <div class="wrap hero__content">
     <span class="hero__kicker">Северная Осетия · Цейское ущелье</span>
     <h1>Тепло<br />которое хочется носить</h1>
@@ -58,7 +80,7 @@
     <div class="section__head">
       <div>
         <h2>Каталог</h2>
-        <p>Добавляйте вещи в корзину, выбирайте размер — заказ соберётся сам и уйдёт в Telegram.</p>
+        <p>Добавляйте вещи в корзину и выбирайте размер — список для Telegram соберётся сам.</p>
       </div>
       <a class="btn btn--dark btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Уточнить наличие</a>
     </div>
@@ -68,7 +90,7 @@
       <article class="card" data-product data-id="anorak-pink" data-name="Анорак «Барашек», розовый" data-price="5000" data-img="images/anorak-pink.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
           <span class="card__tag">Хит</span>
-          <img src="images/anorak-pink.jpg" alt="Анорак розовый из ткани барашек" />
+          <img src="images/anorak-pink.jpg" alt="Анорак розовый из ткани барашек" width="1200" height="1500" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
           <h3>Анорак «Барашек»</h3>
@@ -82,7 +104,7 @@
 
       <article class="card" data-product data-id="anorak-white" data-name="Анорак «Барашек», белый" data-price="5000" data-img="images/anorak-white.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
-          <img src="images/anorak-white.jpg" alt="Анорак белый из ткани барашек" />
+          <img src="images/anorak-white.jpg" alt="Анорак белый из ткани барашек" width="1200" height="1500" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
           <h3>Анорак «Барашек»</h3>
@@ -96,7 +118,7 @@
 
       <article class="card" data-product data-id="jacket-navy" data-name="Куртка, тёмно-синяя" data-price="7000" data-img="images/jacket-navy.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
-          <img src="images/jacket-navy.jpg" alt="Куртка тёмно-синяя The North Ossetia" />
+          <img src="images/jacket-navy.jpg" alt="Куртка тёмно-синяя The North Ossetia" width="1200" height="1500" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
           <h3>Куртка</h3>
@@ -110,7 +132,7 @@
 
       <article class="card" data-product data-id="suit" data-name="Костюм: кофта + шорты" data-price="3800" data-img="images/suit.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
-          <img src="images/suit.jpg" alt="Костюм: кофта и шорты, три цвета" />
+          <img src="images/suit.jpg" alt="Костюм: кофта и шорты, три цвета" width="1600" height="1068" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
           <h3>Костюм: кофта + шорты</h3>
@@ -124,7 +146,7 @@
 
       <article class="card" data-product data-id="tshirt" data-name="Футболка с принтом гор" data-price="2500" data-img="images/tshirt.jpg" data-sizes="S,M,L,XL">
         <div class="card__media">
-          <img src="images/tshirt.jpg" alt="Футболка с принтом гор" />
+          <img src="images/tshirt.jpg" alt="Футболка с принтом гор" width="1200" height="1500" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
           <h3>Футболка</h3>
@@ -138,7 +160,7 @@
 
       <article class="card" data-product data-id="hats" data-name="Шапка вязаная" data-price="800" data-img="images/hats.jpg" data-sizes="OS">
         <div class="card__media">
-          <img src="images/hats.jpg" alt="Шапки The North Ossetia" />
+          <img src="images/hats.jpg" alt="Шапки The North Ossetia" width="1200" height="1500" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
           <h3>Шапка</h3>
@@ -152,7 +174,7 @@
 
       <article class="card" data-product data-id="panama" data-name="Панамка с шевроном" data-price="800" data-img="images/panama.jpg" data-sizes="OS">
         <div class="card__media">
-          <img src="images/panama.jpg" alt="Панамки The North Ossetia" />
+          <img src="images/panama.jpg" alt="Панамки The North Ossetia" width="1282" height="1920" loading="lazy" decoding="async" />
         </div>
         <div class="card__body">
           <h3>Панамка</h3>
@@ -212,7 +234,7 @@
         <li>Продажа — в лавке в Цейском ущелье и с доставкой</li>
       </ul>
     </div>
-    <img src="images/nature-tsey.jpg" alt="Цейское ущелье и канатная дорога" />
+    <img src="images/nature-tsey.jpg" alt="Цейское ущелье и канатная дорога" width="1400" height="1050" loading="lazy" decoding="async" />
   </div>
 </section>
 
@@ -225,15 +247,15 @@
       </div>
     </div>
     <div class="details">
-      <img src="images/detail-print.jpg" alt="Принт the North Ossetia: пиктограммы гор, леса, палатки и барса" />
-      <img src="images/look-man.jpg" alt="Мужская футболка мятного цвета с принтом mountains" />
-      <img src="images/look-duo.jpg" alt="Комплекты: чёрная и зелёная футболка с шортами" />
+      <img src="images/detail-print.jpg" alt="Принт the North Ossetia: пиктограммы гор, леса, палатки и барса" width="1200" height="1500" loading="lazy" decoding="async" />
+      <img src="images/look-man.jpg" alt="Мужская футболка мятного цвета с принтом mountains" width="1200" height="1500" loading="lazy" decoding="async" />
+      <img src="images/look-duo.jpg" alt="Комплекты: чёрная и зелёная футболка с шортами" width="1200" height="1500" loading="lazy" decoding="async" />
     </div>
   </div>
 </section>
 
 <section class="nature">
-  <img class="nature__img" src="images/nature-clouds.jpg" alt="Долина реки Урух в облаках" />
+  <img class="nature__img" src="images/nature-clouds.jpg" alt="Долина реки Урух в облаках" width="1800" height="1100" loading="lazy" decoding="async" />
   <div class="wrap nature__content">
     <p class="nature__quote">Тепло. Спокойствие. Свобода</p>
     <p class="nature__text">Дорога уходит вверх, за перевалом — Цей. Мы делаем одежду для тех, кто возвращается сюда снова: надеть утром в горах или в городе, где тоже бывает холодно.</p>
@@ -244,7 +266,7 @@
   <div class="wrap visit__row">
     <div>
       <h2>Где нас найти</h2>
-      <p style="color:#5d6350;margin:0 0 24px">Лавка работает в Цейском ущелье — там можно всё потрогать и примерить. Оттуда же отправляем заказы по России.</p>
+      <p class="visit__lead">Лавка работает в Цейском ущелье — там можно всё потрогать и примерить. Оттуда же отправляем заказы по России.</p>
       <dl>
         <div>
           <dt>Магазин</dt>
@@ -264,7 +286,7 @@
         </div>
       </dl>
     </div>
-    <img src="images/nature-meadow.jpg" alt="Склоны долины реки Урух в облаках" style="border-radius:20px" />
+    <img class="visit__img" src="images/nature-meadow.jpg" alt="Склоны долины реки Урух в облаках" width="1400" height="1050" loading="lazy" decoding="async" />
   </div>
 </section>
 
@@ -314,7 +336,7 @@
     <div class="footer__row">
       <div>
         <b>The North Ossetia</b>
-        <p style="margin:0 0 12px">Одежда и сувениры с характером Северной Осетии. Душа Кавказа.</p>
+        <p class="footer__about">Одежда и сувениры с характером Северной Осетии. Душа Кавказа.</p>
         <a class="btn btn--khaki btn--sm" href="https://t.me/the_NorthOssetia" target="_blank" rel="noopener">Написать в Telegram</a>
       </div>
       <div>
@@ -324,7 +346,7 @@
           <li><a href="#how">Как заказать</a></li>
           <li><a href="#faq">Частые вопросы</a></li>
           <li><a href="#visit">Доставка и оплата</a></li>
-          <li><a href="#visit">Обмен и возврат</a></li>
+          <li><a href="#faq">Обмен и возврат</a></li>
         </ul>
       </div>
       <div>
@@ -361,7 +383,7 @@
 
 <div class="cart-overlay" id="cartOverlay"></div>
 
-<aside class="cart" id="cart" aria-hidden="true" aria-label="Корзина">
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Корзина" inert>
   <div class="cart__head">
     <h2>Корзина</h2>
     <button class="cart__close" type="button" id="cartClose" aria-label="Закрыть корзину">×</button>
@@ -369,7 +391,7 @@
   <div class="cart__items" id="cartItems"></div>
   <div class="cart__foot">
     <div class="cart__total"><span>Итого</span><b id="cartTotal">0 ₽</b></div>
-    <p class="cart__hint" id="cartHint"></p>
+    <p class="cart__hint" id="cartHint" aria-live="polite"></p>
     <button class="btn btn--khaki" type="button" id="cartOrder">Заказать в Telegram</button>
     <textarea class="cart__copy" id="cartCopy" rows="6" readonly hidden></textarea>
     <button class="cart__clear" type="button" id="cartClear" hidden>Очистить корзину</button>
@@ -400,6 +422,7 @@
 })();
 </script>
 
+<script src="nav.js"></script>
 <script src="cart.js"></script>
 
 </body>

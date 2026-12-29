@@ -24,7 +24,13 @@
   var items = [];
   try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { items = []; }
   if (!Array.isArray(items)) items = [];
-  items = items.filter(function (it) { return catalog[it.id] && it.qty > 0; });
+  items = items.filter(function (it) { return it && catalog[it.id]; }).map(function (it) {
+    var p = catalog[it.id];
+    var qty = parseInt(it.qty, 10);
+    var size = p.sizes.length === 1 ? p.sizes[0] : String(it.size || '');
+    if (p.sizes.length > 1 && p.sizes.indexOf(size) === -1) size = '';
+    return { id: it.id, size: size, qty: qty > 0 ? qty : 1 };
+  });
 
   var drawer = document.getElementById('cart');
   var overlay = document.getElementById('cartOverlay');
@@ -35,8 +41,11 @@
   var hintEl = document.getElementById('cartHint');
   var clearBtn = document.getElementById('cartClear');
   var copyBox = document.getElementById('cartCopy');
+  var toggleBtn = document.getElementById('cartToggle');
+  var closeBtn = document.getElementById('cartClose');
   var toast = document.getElementById('toast');
   var toastTimer = null;
+  var lastFocus = null;
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {}
@@ -115,6 +124,18 @@
   /* ---------- отрисовка ---------- */
 
   function render() {
+    // запоминаем, где был фокус, чтобы вернуть его после перерисовки списка
+    var active = document.activeElement;
+    var focusSelector = null;
+    if (isOpen() && active && drawer.contains(active)) {
+      if (active.hasAttribute('data-inc')) focusSelector = '[data-inc="' + active.getAttribute('data-inc') + '"]';
+      else if (active.hasAttribute('data-dec')) focusSelector = '[data-dec="' + active.getAttribute('data-dec') + '"]';
+      else if (active.hasAttribute('data-remove')) focusSelector = '[data-remove="' + active.getAttribute('data-remove') + '"]';
+      else if (active.matches && active.matches('select[data-size]')) focusSelector = 'select[data-size="' + active.getAttribute('data-size') + '"]';
+      else if (active === clearBtn) focusSelector = '#cartClear';
+      else if (active === orderBtn) focusSelector = '#cartOrder';
+    }
+
     var n = count();
     countEl.textContent = n;
     countEl.hidden = n === 0;
@@ -139,19 +160,19 @@
         }
         return '' +
           '<div class="cart-line">' +
-          '<img src="' + esc(p.img) + '" alt="" />' +
+          '<img src="' + esc(p.img) + '" alt="" width="1200" height="1500" loading="lazy" decoding="async" />' +
           '<div class="cart-line__body">' +
           '<p class="cart-line__name">' + esc(p.name) + '</p>' +
           '<div class="cart-line__meta">' +
           '<select data-size="' + i + '" aria-label="Размер: ' + esc(p.name) + '">' + options + '</select>' +
           '<span class="qty">' +
-          '<button type="button" data-dec="' + i + '" aria-label="Меньше">−</button>' +
+          '<button type="button" data-dec="' + i + '" aria-label="Уменьшить количество: ' + esc(p.name) + '">−</button>' +
           '<span>' + it.qty + '</span>' +
-          '<button type="button" data-inc="' + i + '" aria-label="Больше">+</button>' +
+          '<button type="button" data-inc="' + i + '" aria-label="Увеличить количество: ' + esc(p.name) + '">+</button>' +
           '</span>' +
           '<span class="cart-line__sum">' + money(p.price * it.qty) + '</span>' +
           '</div>' +
-          '<button type="button" class="cart-line__remove" data-remove="' + i + '">Убрать</button>' +
+          '<button type="button" class="cart-line__remove" data-remove="' + i + '" aria-label="Убрать из корзины: ' + esc(p.name) + '">Убрать</button>' +
           '</div>' +
           '</div>';
       }).join('');
@@ -170,22 +191,65 @@
         : 'Нажмём — скопируем заказ и откроем чат Telegram. Останется вставить сообщение.';
     clearBtn.hidden = !items.length;
     copyBox.hidden = true;
+
+    // возвращаем фокус на обновлённый элемент, а если его больше нет — на крестик
+    if (focusSelector) {
+      var focusEl = drawer.querySelector(focusSelector);
+      if (focusEl && !focusEl.disabled && focusEl.getClientRects().length) {
+        try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); }
+      } else {
+        focusClose();
+      }
+    } else if (isOpen() && !drawer.contains(document.activeElement)) {
+      focusClose();
+    }
   }
 
   /* ---------- открытие / закрытие ---------- */
 
+  function focusClose() {
+    if (closeBtn) {
+      try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+    }
+  }
+
+  function focusableInDrawer() {
+    return Array.prototype.filter.call(
+      drawer.querySelectorAll('a[href], button:not([disabled]), select:not([disabled]), textarea:not([disabled]), input:not([disabled])'),
+      function (el) { return !el.hidden && el.getClientRects().length > 0; }
+    );
+  }
+
+  function isOpen() {
+    return drawer.classList.contains('is-open');
+  }
+
   function open() {
+    if (isOpen()) return;
+    lastFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+    document.dispatchEvent(new Event('nos:cart-open'));
     drawer.classList.add('is-open');
     overlay.classList.add('is-open');
     document.body.classList.add('cart-open');
     drawer.setAttribute('aria-hidden', 'false');
+    drawer.inert = false;
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+    window.requestAnimationFrame(focusClose);
   }
 
   function close() {
+    if (!isOpen()) return;
     drawer.classList.remove('is-open');
     overlay.classList.remove('is-open');
     document.body.classList.remove('cart-open');
     drawer.setAttribute('aria-hidden', 'true');
+    drawer.inert = true;
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+    var focusTarget = lastFocus && document.contains(lastFocus) ? lastFocus : toggleBtn;
+    if (focusTarget && document.contains(focusTarget)) {
+      try { focusTarget.focus({ preventScroll: true }); } catch (e) { focusTarget.focus(); }
+    }
+    lastFocus = null;
   }
 
   function showToast(msg) {
@@ -233,15 +297,19 @@
   }
 
   function order() {
-    if (!items.length) return;
+    if (!items.length || orderBtn.disabled) return;
     var text = orderText();
-    copyText(text).then(function (ok) {
-      window.open(TG_URL, '_blank', 'noopener');
+    // Копирование и открытие Telegram запускаем синхронно в обработчике клика:
+    // так браузеры на iOS/Android не блокируют новую вкладку как попап.
+    var copied = copyText(text);
+    window.open(TG_URL, '_blank', 'noopener');
+    copied.then(function (ok) {
       if (ok) {
         showToast('Заказ скопирован — вставьте его в чат Telegram (Ctrl+V)');
       } else {
         copyBox.value = text;
         copyBox.hidden = false;
+        try { copyBox.focus(); } catch (e) {}
         copyBox.select();
         showToast('Скопируйте заказ из поля ниже и отправьте в чат');
       }
@@ -255,7 +323,7 @@
     var addBtn = t.closest ? t.closest('[data-add]') : null;
     if (addBtn) { add(addBtn.getAttribute('data-add')); return; }
 
-    if (t.closest && t.closest('#cartToggle')) { open(); return; }
+    if (t.closest && t.closest('#cartToggle')) { if (isOpen()) close(); else open(); return; }
     if (t.closest && t.closest('#cartClose')) { close(); return; }
     if (t === overlay) { close(); return; }
     if (t.closest && t.closest('[data-close]')) { close(); return; }
@@ -278,7 +346,30 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') close();
+    if (!isOpen()) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+      return;
+    }
+
+    if (e.key !== 'Tab') return;
+    var f = focusableInDrawer();
+    if (!f.length) return;
+    var first = f[0];
+    var last = f[f.length - 1];
+    var active = document.activeElement;
+
+    if (e.shiftKey) {
+      if (active === first || !drawer.contains(active)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (active === last || !drawer.contains(active)) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
   render();
