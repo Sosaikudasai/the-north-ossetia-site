@@ -189,7 +189,7 @@ textarea { font: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 44px;
   padding: 8px 12px;
   border: 1.5px solid var(--line);
@@ -710,27 +710,27 @@ textarea { font: inherit; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   flex: none;
-  border-radius: 6px;
+  border-radius: 5px;
   color: var(--white);
 }
-.social-icon svg { display: block; width: 14px; height: 14px; }
+.social-icon svg { display: block; width: 11px; height: 11px; }
 .social-icon--max { background: #1b7bff; }
-.social-icon--max svg { width: 15px; height: 15px; }
+.social-icon--max svg { width: 12px; height: 12px; }
 .social-icon--ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
 .visit .icon-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 34px;
 }
 .footer .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .footer .social-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 40px;
   padding: 7px 14px;
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -1132,7 +1132,7 @@ textarea { font: inherit; }
 .quick__color {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 44px;
   padding: 8px 12px;
   border: 1.5px solid var(--line);
