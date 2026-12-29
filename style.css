@@ -189,6 +189,7 @@ textarea { font: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   min-height: 44px;
   padding: 8px 12px;
   border: 1.5px solid var(--line);
@@ -705,10 +706,31 @@ textarea { font: inherit; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .footer a:hover { color: var(--white); }
 .footer__about { margin: 0 0 12px; }
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 6px;
+  color: var(--white);
+}
+.social-icon svg { display: block; width: 14px; height: 14px; }
+.social-icon--max { background: #1b7bff; }
+.social-icon--max svg { width: 15px; height: 15px; }
+.social-icon--ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.visit .icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+}
 .footer .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .footer .social-link {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 40px;
   padding: 7px 14px;
   border: 1px solid rgba(255, 255, 255, 0.25);
