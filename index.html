@@ -397,7 +397,15 @@
   <button class="quick__close" type="button" id="quickClose" aria-label="Закрыть карточку товара">×</button>
   <div class="quick__scroll">
     <div class="quick__media">
-      <img id="quickImg" src="" alt="" width="1000" height="1500" decoding="async" />
+      <div class="quick__stage" id="quickStage">
+        <img id="quickImg" src="" alt="" width="1000" height="1500" decoding="async" />
+        <button class="quick__arrow quick__arrow--prev" type="button" id="quickPrev" aria-label="Предыдущее фото" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="quick__arrow quick__arrow--next" type="button" id="quickNext" aria-label="Следующее фото" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
       <div class="quick__thumbs" id="quickThumbs" hidden></div>
     </div>
     <div class="quick__body">
@@ -421,9 +429,11 @@
           <button type="button" id="quickInc" aria-label="Увеличить количество">+</button>
         </span>
       </div>
-      <button class="btn btn--khaki quick__add" type="button" id="quickAdd">В корзину</button>
-      <p class="quick__note">Доставка по России · Оплата картой или СБП · Возврат 7 дней</p>
     </div>
+  </div>
+  <div class="quick__foot">
+    <p class="quick__note">Доставка по России · Оплата картой или СБП · Возврат 7 дней</p>
+    <button class="btn btn--khaki quick__add" type="button" id="quickAdd">В корзину</button>
   </div>
 </section>
 

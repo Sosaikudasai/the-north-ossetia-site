@@ -10,7 +10,10 @@
   if (!overlay || !modal) return;
 
   var closeBtn = document.getElementById('quickClose');
+  var stageEl = document.getElementById('quickStage');
   var imgEl = document.getElementById('quickImg');
+  var prevBtn = document.getElementById('quickPrev');
+  var nextBtn = document.getElementById('quickNext');
   var thumbsEl = document.getElementById('quickThumbs');
   var tagEl = document.getElementById('quickTag');
   var titleEl = document.getElementById('quickTitle');
@@ -81,7 +84,10 @@
     imageIndex = Math.max(0, Math.min(imageIndex, images.length - 1));
     imgEl.src = images[imageIndex];
     imgEl.alt = p.name + (variantOf(p) ? ', ' + variantOf(p).name.toLowerCase() : '');
-    if (images.length > 1) {
+    var multi = images.length > 1;
+    if (prevBtn) prevBtn.hidden = !multi;
+    if (nextBtn) nextBtn.hidden = !multi;
+    if (multi) {
       thumbsEl.hidden = false;
       thumbsEl.innerHTML = images.map(function (src, i) {
         return '<button type="button" class="quick__thumb' + (i === imageIndex ? ' is-active' : '') +
@@ -94,6 +100,15 @@
       thumbsEl.hidden = true;
       thumbsEl.innerHTML = '';
     }
+  }
+
+  function stepImage(delta) {
+    var p = catalog()[current];
+    if (!p) return;
+    var imgs = imagesFor(p);
+    if (imgs.length < 2) return;
+    imageIndex = (imageIndex + delta + imgs.length) % imgs.length;
+    renderImages(p);
   }
 
   function renderColors(p) {
@@ -236,6 +251,9 @@
     if (t.closest && t.closest('#quickClose')) { close(); return; }
     if (!isOpen()) return;
 
+    if (t.closest && t.closest('#quickPrev')) { stepImage(-1); return; }
+    if (t.closest && t.closest('#quickNext')) { stepImage(1); return; }
+
     var colorBtn = t.closest ? t.closest('[data-quick-color]') : null;
     if (colorBtn) {
       selectedColor = colorBtn.getAttribute('data-quick-color');
@@ -292,8 +310,7 @@
       var imgs = p ? imagesFor(p) : [];
       if (imgs.length > 1) {
         e.preventDefault();
-        imageIndex = (imageIndex + (e.key === 'ArrowRight' ? 1 : -1) + imgs.length) % imgs.length;
-        renderImages(p);
+        stepImage(e.key === 'ArrowRight' ? 1 : -1);
       }
       return;
     }
@@ -313,6 +330,20 @@
       first.focus();
     }
   });
+
+  // свайп по фото на телефоне
+  var touchX = null;
+  if (stageEl) {
+    stageEl.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 1) touchX = e.touches[0].clientX;
+    }, { passive: true });
+    stageEl.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 40) stepImage(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
 
   window.NOSQuick = { open: openQuick, close: close, isOpen: isOpen };
 })();

@@ -993,8 +993,34 @@ textarea { font: inherit; }
 }
 
 .quick__media { position: relative; min-height: 560px; background: var(--cream); }
-.quick__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.quick__media > img[hidden] { display: none; }
+.quick__stage { position: absolute; inset: 0; overflow: hidden; background: var(--cream); }
+.quick__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.quick__stage img[hidden] { display: none; }
+
+.quick__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(30, 30, 30, 0.34);
+  color: var(--white);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: background 0.2s, opacity 0.2s;
+}
+.quick__arrow svg { width: 22px; height: 22px; }
+.quick__arrow--prev { left: 12px; }
+.quick__arrow--next { right: 12px; }
+.quick__arrow[hidden] { display: none; }
 
 .quick__thumbs {
   position: absolute;
@@ -1026,7 +1052,6 @@ textarea { font: inherit; }
 .quick__body {
   min-width: 0;
   padding: 54px 28px 26px;
-  overflow-y: auto;
 }
 .quick__tag {
   display: inline-block;
@@ -1110,8 +1135,18 @@ textarea { font: inherit; }
 .quick__qty-row .quick__label { margin: 0; }
 .quick .qty button { width: 40px; height: 40px; }
 
-.quick__add { width: 100%; min-height: 50px; font-size: 15px; }
-.quick__note { margin: 12px 0 0; color: var(--ink-muted); font-size: 12px; line-height: 1.5; text-align: center; }
+.quick__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+.quick__add { width: auto; min-width: 260px; min-height: 48px; font-size: 15px; }
+.quick__note { margin: 0; max-width: 420px; color: var(--ink-muted); font-size: 12px; line-height: 1.5; text-align: left; }
 
 /* ---------- адаптив ---------- */
 
@@ -1214,20 +1249,39 @@ textarea { font: inherit; }
   }
   .quick.is-open { transform: none; }
   .quick__scroll { display: block; }
-  .quick__media { height: clamp(180px, 38svh, 340px); min-height: 0; }
-  .quick__body { padding: 18px 16px calc(92px + env(safe-area-inset-bottom)); overflow: visible; }
+  .quick__media { min-height: 0; height: auto; display: flex; flex-direction: column; background: var(--white); }
+  .quick__stage { position: relative; inset: auto; height: clamp(240px, 52svh, 500px); }
+  .quick__arrow--prev { left: 8px; }
+  .quick__arrow--next { right: 8px; }
+  .quick__thumbs {
+    position: static;
+    left: auto;
+    bottom: auto;
+    max-width: none;
+    padding: 10px 16px 2px;
+    background: var(--white);
+  }
+  .quick__thumb { width: 56px; height: 72px; flex: none; }
+  .quick__body { padding: 14px 16px 18px; }
+  .quick__title { margin-bottom: 8px; font-size: 20px; line-height: 1.18; }
+  .quick__desc { margin-bottom: 14px; font-size: 14px; line-height: 1.5; }
+  .quick__price { margin-bottom: 14px; font-size: 22px; }
+  .quick__label { margin-bottom: 6px; font-size: 11px; }
+  .quick__colors,
+  .quick__sizes { margin-bottom: 14px; }
+  .quick__size,
+  .quick__color { min-height: 44px; padding: 8px 12px; font-size: 14px; }
+  .quick__qty-row { margin-bottom: 4px; }
   .quick .qty button { width: 44px; height: 44px; }
   .quick__close { top: 10px; right: 10px; }
-  .quick__add {
-    position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: calc(16px + env(safe-area-inset-bottom));
-    z-index: 6;
-    width: auto;
-    min-height: 52px;
-    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+  .quick__foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 6px;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
   }
+  .quick__add { width: 100%; min-width: 0; min-height: 50px; }
+  .quick__note { max-width: none; font-size: 11px; line-height: 1.4; text-align: center; }
 }
 
 /* ---------- ховеры только для устройств с мышью ---------- */
@@ -1242,6 +1296,7 @@ textarea { font: inherit; }
   .card:hover .card__media img { transform: scale(1.03); }
   .card:hover .card__body h3 { color: var(--khaki); }
   .quick__close:hover { color: var(--graphite-deep); }
+  .quick__arrow:hover { background: rgba(30, 30, 30, 0.55); }
   .quick__size:hover { border-color: var(--khaki); }
   .quick__color:hover { border-color: var(--khaki); }
   .quick__thumb:hover { border-color: var(--khaki-soft); }
