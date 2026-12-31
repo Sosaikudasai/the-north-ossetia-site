@@ -135,6 +135,16 @@
     return c && c.name ? p.name + ', ' + c.name.toLowerCase() : p.name;
   }
 
+  function itemImg(p, it) {
+    var c = findColor(p, it.color);
+    if (c && c.images && c.images.length) return c.images[0];
+    return p.img;
+  }
+
+  function thumbOf(src) {
+    return src && src.indexOf('images/') === 0 ? 'images/thumbs/' + src.slice(7) : src;
+  }
+
   function sizeLabel(it) {
     var p = catalog[it.id];
     if (p.sizes.length === 1) return 'один размер';
@@ -167,8 +177,8 @@
     items.forEach(function (it) {
       if (it.id === id && it.size === size && it.color === colorId) found = it;
     });
-    if (found) found.qty += qty;
-    else items.push({ id: id, size: size, qty: qty, color: colorId });
+    if (found) found.qty = Math.min(99, found.qty + qty);
+    else items.push({ id: id, size: size, qty: Math.min(99, qty), color: colorId });
     save();
     render();
     open();
@@ -182,7 +192,7 @@
   function changeQty(index, delta) {
     var it = items[index];
     if (!it) return;
-    it.qty += delta;
+    it.qty = Math.min(99, it.qty + delta);
     if (it.qty <= 0) items.splice(index, 1);
     save();
     render();
@@ -194,7 +204,7 @@
     // если такой товар с этим размером уже есть — объединяем
     var merge = null;
     items.forEach(function (other, i) {
-      if (i !== index && other.id === it.id && other.size === size) merge = other;
+      if (i !== index && other.id === it.id && other.color === it.color && other.size === size) merge = other;
     });
     if (merge) {
       merge.qty += it.qty;
@@ -252,7 +262,7 @@
         }
         return '' +
           '<div class="cart-line">' +
-          '<img src="' + esc(p.img) + '" alt="" width="1200" height="1500" loading="lazy" decoding="async" />' +
+          '<img src="' + esc(thumbOf(itemImg(p, it))) + '" alt="" width="180" height="270" loading="lazy" decoding="async" />' +
           '<div class="cart-line__body">' +
           '<p class="cart-line__name">' + esc(nm) + '</p>' +
           '<div class="cart-line__meta">' +

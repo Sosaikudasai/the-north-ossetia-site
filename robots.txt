@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sosaikudasai.github.io/the-north-ossetia-site/sitemap.xml

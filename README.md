@@ -14,7 +14,12 @@ nav.js          мобильное меню-бургер
 logo.svg        знак в векторе
 icon.png        иконка
 images/         фотографии (товары и пейзажи)
-images/thumbs/  маленькие превью для галереи в быстром просмотре
+images/thumbs/  маленькие превью для галереи и корзины
+images/webp/    облегчённые WebP-варианты для hero, пейзажей и карточек
+images/og-cover.jpg  обложка 1200×630 для превью в Telegram/MAX/Instagram
+robots.txt      правила для поисковых роботов
+sitemap.xml     карта сайта
+404.html        страница «не найдено» для GitHub Pages
 oferta.html     публичная оферта
 privacy.html    политика обработки персональных данных
 cookies.html    политика использования cookie
@@ -114,6 +119,13 @@ data-colors='[{"id":"white","name":"Белая","hex":"#f2f0e8","price":7000,"im
 - Пейзажи — Wikimedia Commons: Denis Dolgopolov (CC BY-SA 4.0),
   Vyacheslav Argenberg (CC BY 4.0), Alexxx1979 (CC BY-SA 4.0).
   Атрибуция указана в подвале сайта и её нужно сохранять.
+
+## SEO и шаринг
+
+В `index.html` и юридических страницах прописаны `canonical`, Open Graph и
+Twitter Card. При изменении домена обновите адреса в этих тегах, в `sitemap.xml`,
+`robots.txt`, а также в JSON-LD в `index.html`.
+Обложка для превью лежит в `images/og-cover.jpg` (1200×630).
 
 ## Что проверить перед запуском
 

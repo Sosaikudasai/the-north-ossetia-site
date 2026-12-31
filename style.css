@@ -27,7 +27,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--graphite-deep);
-  font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -249,6 +249,9 @@ textarea { font: inherit; }
   background: var(--graphite-deep);
 }
 
+.hero__picture,
+.nature__picture { position: absolute; inset: 0; }
+
 .hero__img {
   position: absolute;
   inset: 0;
@@ -376,6 +379,7 @@ textarea { font: inherit; }
 }
 
 .card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--cream); }
+.card__media picture { display: block; width: 100%; height: 100%; }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
 
 .card__open {
@@ -441,6 +445,7 @@ textarea { font: inherit; }
 .about ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
 .about li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: rgba(255, 255, 255, 0.9); }
 .about li::before { content: ""; flex: none; width: 48px; height: 2px; background: var(--khaki-soft); margin-top: 11px; }
+.about picture { display: block; }
 .about img { width: 100%; border-radius: 20px; }
 
 @media (min-width: 900px) {
@@ -521,6 +526,7 @@ textarea { font: inherit; }
 .visit__row { display: grid; gap: 28px; }
 .visit h2 { margin: 0 0 16px; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.08; text-transform: uppercase; }
 .visit__lead { margin: 0 0 24px; color: #5d6350; }
+.visit picture { display: block; }
 .visit__img { width: 100%; border-radius: 20px; }
 .visit dl { margin: 0; display: grid; gap: 14px; }
 .visit dt { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #58634e; }
@@ -558,6 +564,7 @@ textarea { font: inherit; }
 .doc p { margin: 0 0 12px; }
 .doc ul, .doc ol { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 8px; }
 .doc a { border-bottom: 1.5px solid var(--khaki); }
+.doc a.btn { border-bottom: 0; }
 .doc__req {
   display: grid;
   gap: 10px;
