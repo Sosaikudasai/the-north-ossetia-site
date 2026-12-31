@@ -25,8 +25,8 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml" />
 <link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
 <link rel="apple-touch-icon" href="icon.png" />
-<link rel="preload" as="image" type="image/webp" href="images/webp/nature-hero-1200.webp" imagesrcset="images/webp/nature-hero-1200.webp 1200w, images/webp/nature-hero-1800.webp 1800w, images/webp/nature-hero-2400.webp 2400w" imagesizes="100vw" fetchpriority="high" />
-<link rel="stylesheet" href="style.css?v=20261231a" />
+<link rel="preload" as="image" type="image/webp" href="images/webp/nature-hero-1200.webp?v=3" imagesrcset="images/webp/nature-hero-1200.webp?v=3 1200w, images/webp/nature-hero-1800.webp?v=3 1800w, images/webp/nature-hero-2400.webp?v=3 2400w" imagesizes="100vw" fetchpriority="high" />
+<link rel="stylesheet" href="style.css?v=20261231b" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -234,7 +234,7 @@
 
 <section class="hero" id="top">
   <picture class="hero__picture">
-    <source type="image/webp" srcset="images/webp/nature-hero-1200.webp 1200w, images/webp/nature-hero-1800.webp 1800w, images/webp/nature-hero-2400.webp 2400w" sizes="100vw" />
+    <source type="image/webp" srcset="images/webp/nature-hero-1200.webp?v=3 1200w, images/webp/nature-hero-1800.webp?v=3 1800w, images/webp/nature-hero-2400.webp?v=3 2400w" sizes="100vw" />
     <img class="hero__img" src="images/nature-hero.jpg" alt="Цейское ущелье с высоты — горы Северной Осетии" width="2400" height="1350" fetchpriority="high" decoding="async" />
   </picture>
   <div class="wrap hero__content">
@@ -274,7 +274,8 @@
           <button class="card__open" type="button" data-quick="anorak-pink" aria-label="Открыть карточку: Анорак «Барашек», розовый" aria-haspopup="dialog"></button>
           <span class="card__tag">Хит</span>
           <picture>
-            <source type="image/webp" srcset="images/webp/anorak-pink-400.webp 400w, images/webp/anorak-pink-800.webp 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), (max-width: 759px) calc((100vw - 52px) / 2), 384px" />
+            <source media="(max-width: 759px)" type="image/webp" srcset="images/webp/anorak-pink-400.webp?v=3 400w, images/webp/anorak-pink-800.webp?v=3 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), calc((100vw - 52px) / 2)" />
+            <source type="image/webp" srcset="images/webp/anorak-pink-800.webp?v=3 800w, images/webp/anorak-pink-1200.webp?v=3 1200w" sizes="384px" />
             <img src="images/anorak-pink.jpg" alt="Анорак розовый из ткани барашек" width="1200" height="1500" loading="lazy" decoding="async" />
           </picture>
         </div>
@@ -293,7 +294,8 @@
         <div class="card__media">
           <button class="card__open" type="button" data-quick="jacket" aria-label="Открыть карточку: Куртка «Барашек»" aria-haspopup="dialog"></button>
           <picture>
-            <source type="image/webp" srcset="images/webp/jacket-white-front-400.webp 400w, images/webp/jacket-white-front-800.webp 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), (max-width: 759px) calc((100vw - 52px) / 2), 384px" />
+            <source media="(max-width: 759px)" type="image/webp" srcset="images/webp/jacket-white-front-400.webp?v=3 400w, images/webp/jacket-white-front-800.webp?v=3 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), calc((100vw - 52px) / 2)" />
+            <source type="image/webp" srcset="images/webp/jacket-white-front-800.webp?v=3 800w, images/webp/jacket-white-front-1200.webp?v=3 1200w" sizes="384px" />
             <img src="images/jacket-white-front.jpg" alt="Куртка «Барашек» белая The North Ossetia" width="1000" height="1500" loading="lazy" decoding="async" />
           </picture>
         </div>
@@ -311,7 +313,8 @@
         <div class="card__media">
           <button class="card__open" type="button" data-quick="suit" aria-label="Открыть карточку: Костюм: кофта + шорты" aria-haspopup="dialog"></button>
           <picture>
-            <source type="image/webp" srcset="images/webp/suit-400.webp 400w, images/webp/suit-800.webp 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), (max-width: 759px) calc((100vw - 52px) / 2), 384px" />
+            <source media="(max-width: 759px)" type="image/webp" srcset="images/webp/suit-400.webp?v=3 400w, images/webp/suit-800.webp?v=3 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), calc((100vw - 52px) / 2)" />
+            <source type="image/webp" srcset="images/webp/suit-800.webp?v=3 800w, images/webp/suit-1200.webp?v=3 1200w" sizes="384px" />
             <img src="images/suit.jpg" alt="Костюм: кофта и шорты, три цвета" width="1600" height="1068" loading="lazy" decoding="async" />
           </picture>
         </div>
@@ -329,7 +332,8 @@
         <div class="card__media">
           <button class="card__open" type="button" data-quick="tshirt" aria-label="Открыть карточку: Футболка с принтом гор" aria-haspopup="dialog"></button>
           <picture>
-            <source type="image/webp" srcset="images/webp/tshirt-400.webp 400w, images/webp/tshirt-800.webp 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), (max-width: 759px) calc((100vw - 52px) / 2), 384px" />
+            <source media="(max-width: 759px)" type="image/webp" srcset="images/webp/tshirt-400.webp?v=3 400w, images/webp/tshirt-800.webp?v=3 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), calc((100vw - 52px) / 2)" />
+            <source type="image/webp" srcset="images/webp/tshirt-800.webp?v=3 800w, images/webp/tshirt-1200.webp?v=3 1200w" sizes="384px" />
             <img src="images/tshirt.jpg" alt="Футболка с принтом гор" width="1200" height="1500" loading="lazy" decoding="async" />
           </picture>
         </div>
@@ -347,7 +351,8 @@
         <div class="card__media">
           <button class="card__open" type="button" data-quick="hats" aria-label="Открыть карточку: Шапка вязаная" aria-haspopup="dialog"></button>
           <picture>
-            <source type="image/webp" srcset="images/webp/hats-400.webp 400w, images/webp/hats-800.webp 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), (max-width: 759px) calc((100vw - 52px) / 2), 384px" />
+            <source media="(max-width: 759px)" type="image/webp" srcset="images/webp/hats-400.webp?v=3 400w, images/webp/hats-800.webp?v=3 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), calc((100vw - 52px) / 2)" />
+            <source type="image/webp" srcset="images/webp/hats-800.webp?v=3 800w, images/webp/hats-1200.webp?v=3 1200w" sizes="384px" />
             <img src="images/hats.jpg" alt="Шапки The North Ossetia" width="1200" height="1500" loading="lazy" decoding="async" />
           </picture>
         </div>
@@ -365,7 +370,8 @@
         <div class="card__media">
           <button class="card__open" type="button" data-quick="panama" aria-label="Открыть карточку: Панамка с шевроном" aria-haspopup="dialog"></button>
           <picture>
-            <source type="image/webp" srcset="images/webp/panama-400.webp 400w, images/webp/panama-800.webp 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), (max-width: 759px) calc((100vw - 52px) / 2), 384px" />
+            <source media="(max-width: 759px)" type="image/webp" srcset="images/webp/panama-400.webp?v=3 400w, images/webp/panama-800.webp?v=3 800w" sizes="(max-width: 560px) calc((100vw - 44px) / 2), calc((100vw - 52px) / 2)" />
+            <source type="image/webp" srcset="images/webp/panama-800.webp?v=3 800w, images/webp/panama-1200.webp?v=3 1200w" sizes="384px" />
             <img src="images/panama.jpg" alt="Панамки The North Ossetia" width="1282" height="1920" loading="lazy" decoding="async" />
           </picture>
         </div>
@@ -428,7 +434,7 @@
       </ul>
     </div>
     <picture>
-      <source type="image/webp" srcset="images/webp/nature-tsey-800.webp 800w, images/webp/nature-tsey-1200.webp 1200w" sizes="(max-width: 899px) calc(100vw - 32px), 550px" />
+      <source type="image/webp" srcset="images/webp/nature-tsey-800.webp?v=3 800w, images/webp/nature-tsey-1200.webp?v=3 1200w" sizes="(max-width: 899px) calc(100vw - 32px), 550px" />
       <img src="images/nature-tsey.jpg" alt="Цейское ущелье и канатная дорога" width="1400" height="1050" loading="lazy" decoding="async" />
     </picture>
   </div>
@@ -452,7 +458,7 @@
 
 <section class="nature">
   <picture class="nature__picture">
-    <source type="image/webp" srcset="images/webp/nature-clouds-900.webp 900w, images/webp/nature-clouds-1800.webp 1800w" sizes="100vw" />
+    <source type="image/webp" srcset="images/webp/nature-clouds-900.webp?v=3 900w, images/webp/nature-clouds-1800.webp?v=3 1800w" sizes="100vw" />
     <img class="nature__img" src="images/nature-clouds.jpg" alt="Долина реки Урух в облаках" width="1800" height="1100" loading="lazy" decoding="async" />
   </picture>
   <div class="wrap nature__content">
@@ -490,7 +496,7 @@
       </dl>
     </div>
     <picture>
-      <source type="image/webp" srcset="images/webp/nature-meadow-800.webp 800w, images/webp/nature-meadow-1200.webp 1200w" sizes="(max-width: 899px) calc(100vw - 32px), 550px" />
+      <source type="image/webp" srcset="images/webp/nature-meadow-800.webp?v=3 800w, images/webp/nature-meadow-1200.webp?v=3 1200w" sizes="(max-width: 899px) calc(100vw - 32px), 550px" />
       <img class="visit__img" src="images/nature-meadow.jpg" alt="Склоны долины реки Урух в облаках" width="1400" height="1050" loading="lazy" decoding="async" />
     </picture>
   </div>
@@ -678,9 +684,9 @@
 })();
 </script>
 
-<script src="nav.js?v=20261231a"></script>
-<script src="cart.js?v=20261231a"></script>
-<script src="quick.js?v=20261231a"></script>
+<script src="nav.js?v=20261231b"></script>
+<script src="cart.js?v=20261231b"></script>
+<script src="quick.js?v=20261231b"></script>
 
 </body>
 </html>
